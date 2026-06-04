@@ -1,0 +1,122 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Maze Game 網頁版</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">◇</div>
+        <div>
+          <h1>AI Maze Game</h1>
+          <div class="subtitle">三關迷宮冒險：撿道具、戰鬥、逃離字母怪追擊</div>
+        </div>
+      </div>
+      <button class="ghost" id="helpBtn" type="button">遊戲說明</button>
+    </header>
+
+    <section class="layout">
+      <aside class="panel pad">
+        <h2>開始遊戲</h2>
+        <div class="menu">
+          <div class="menu-row">
+            <label for="difficulty">難度</label>
+            <select id="difficulty">
+              <option value="1">簡單：1 種環境干擾</option>
+              <option value="2">普通：2 種環境干擾</option>
+              <option value="3">困難：3 種環境干擾</option>
+            </select>
+          </div>
+          <button class="primary" id="newGameBtn" type="button">新遊戲</button>
+          <button id="loadGameBtn" type="button">讀取存檔</button>
+          <button id="saveGameBtn" type="button">儲存目前進度</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="label">關卡</div>
+            <div class="value" id="levelText">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">回合</div>
+            <div class="value" id="roundText">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">HP</div>
+            <div class="value" id="hpText">-</div>
+            <div class="hpbar"><span id="hpFill"></span></div>
+          </div>
+          <div class="stat">
+            <div class="label">座標</div>
+            <div class="value" id="posText">-</div>
+          </div>
+        </div>
+
+        <p class="goal" id="goalText">按「新遊戲」開始。</p>
+
+        <div class="legend">
+          <span><b class="swatch player">P</b>玩家</span>
+          <span><b class="swatch monster">A</b>怪物</span>
+          <span><b class="swatch item"><img id="legendChest" style="width:14px;height:14px;object-fit:contain;vertical-align:middle;" alt="道具"></b>道具</span>
+          <span><b class="swatch exit"><img id="legendExit" style="width:14px;height:14px;object-fit:contain;vertical-align:middle;" alt="出口"></b>出口</span>
+          <span><b class="swatch wall">#</b>牆壁</span>
+          <span><b class="swatch obstacle">*</b>障礙</span>
+        </div>
+      </aside>
+
+      <section class="panel board-wrap">
+        <div class="board-shell">
+          <div class="board-header">
+            <span id="mapTitle">迷宮尚未建立</span>
+            <span>鍵盤：W / A / S / D 或方向鍵</span>
+          </div>
+          <div class="board" id="board" aria-label="迷宮地圖"></div>
+          <h2 class="log-title">事件紀錄</h2>
+          <div class="log" id="log"></div>
+        </div>
+      </section>
+
+      <aside class="panel pad right-panel">
+        <div class="right-grid">
+          <section>
+            <h2>背包</h2>
+            <div class="side-list" id="inventoryList"></div>
+          </section>
+          <section>
+            <h2>怪物雷達</h2>
+            <div class="side-list" id="monsterList"></div>
+          </section>
+        </div>
+
+        <div class="controls" aria-label="方向控制">
+          <span></span><button data-move="W" type="button">W</button><span></span>
+          <button data-move="A" type="button">A</button>
+          <button data-move="S" type="button">S</button>
+          <button data-move="D" type="button">D</button>
+        </div>
+
+        <form class="input-move" id="moveForm">
+          <input id="moveInput" maxlength="16" placeholder="也可輸入 sss、aaa 連續移動">
+          <button type="submit">執行</button>
+        </form>
+
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="dialog">
+      <h2 id="modalTitle">遊戲說明</h2>
+      <p id="modalBody"></p>
+      <div class="dialog-actions">
+        <button id="closeModalBtn" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
